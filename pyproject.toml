@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dev-pipeline-skill"
+version = "1.0.0"
+description = "从PRD到代码交付的严格流程管理AgentSkill"
+readme = "README.md"
+requires-python = ">=3.8"
+keywords = ["pipeline", "devops", "agent", "claude-code", "ai-coding"]
+license = {text = "MIT"}
+authors = [
+    {name = "OpenClaw Agent", email = "agent@openclaw.ai"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Build Tools",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Framework :: Claude Code",
+]
+
+dependencies = [
+    "pyyaml>=6.0",  # 可选，用于读取pipeline.yaml配置
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=5.0",
+]
+
+[project.scripts]
+# 提供便捷命令
+dev-pipeline = "devpipeline:main"
+dev-pipeline-skill = "devpipeline:main"
+
+[project.urls]
+Homepage = "https://github.com/openclaw/dev-pipeline-skill"
+Documentation = "https://github.com/openclaw/dev-pipeline-skill/blob/main/README.md"
+Repository = "https://github.com/openclaw/dev-pipeline-skill"
+Issues = "https://github.com/openclaw/dev-pipeline-skill/issues"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["devpipeline*", "dev-pipeline*"]
+
+[tool.setuptools.package-data]
+"*" = ["templates/*", "config/*", "*.md"]

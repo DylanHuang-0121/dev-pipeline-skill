@@ -1,0 +1,86 @@
+# Dev Pipeline 配置文件
+# 描述流水线的阶段、依赖关系和校验规则
+
+pipeline:
+  name: "Dev Pipeline"
+  version: "1.0.0"
+  description: "从PRD到代码交付的严格流程"
+
+# 阶段定义
+stages:
+  - name: "stage_01_prd_analysis"
+    description: "PRD分析"
+    module: "templates/stage_01_prd_analysis.md"
+    
+  - name: "stage_02_system_design"
+    description: "系统设计"
+    module: "templates/stage_02_system_design.md"
+    
+  - name: "stage_03_test_design"
+    description: "测试设计"
+    module: "templates/stage_03_test_design.md"
+    
+  - name: "stage_04_code_impl"
+    description: "代码实现"
+    module: "templates/stage_04_code_impl.md"
+    
+  - name: "stage_05_build_test"
+    description: "构建测试"
+    module: "templates/stage_05_build_test.md"
+    
+  - name: "stage_06_delivery"
+    description: "交付打包"
+    module: "templates/stage_06_delivery.md"
+
+# 校验配置
+validation:
+  # 覆盖率阈值（stage_03和stage_05使用）
+  coverage_threshold: 0.90
+  
+  # 测试异常用例最低比例
+  exception_test_ratio: 0.30
+  
+  # 静态检查
+  static_analysis:
+    enabled: true
+    tools:
+      - "flake8"
+      - "mypy"
+  
+  # 安全扫描
+  security_scan:
+    enabled: true
+    tool: "bandit"
+    max_risk_level: "medium"  # low/medium/high
+
+# 构建配置（支持多种构建工具）
+build:
+  # 语言类型：java/maven, java/gradle, node/npm, python/pytest
+  type: "java/maven"
+  
+  # Maven命令
+  commands:
+    - "mvn clean"
+    - "mvn compile"
+    - "mvn test jacoco:report"
+  
+  # 覆盖率报告路径
+  coverage_report_path: "target/site/jacoco/jacoco.xml"
+  
+  # 构建产出物（用于交付）
+  artifacts:
+    - "target/*.jar"
+    - "target/site/**"
+
+# LLM配置（如果需要自动生成模板）
+llm:
+  enabled: false  # 设为 true 可以让 executor 自动调用 LLM
+  provider: "openrouter"
+  model: "stepfun/step-3.5-flash:free"
+  prompt_template_dir: "templates"
+
+# 上下文管理（解决长会话丢失）
+context:
+  summary_file: "artifacts/context_summary.md"
+  max_lines_display: 10  # status命令显示最近的行数
+  auto_update: true  # commit后自动更新摘要

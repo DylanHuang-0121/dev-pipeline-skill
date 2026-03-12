@@ -1,0 +1,12 @@
+include SKILL.md
+include README.md
+include AGENT_GUIDE.md
+include SUMMARY.md
+include pyproject.toml
+include config/pipeline.yaml
+recursive-include templates *.md
+recursive-include templates *.yml
+recursive-include config *.yaml
+recursive-exclude * __pycache__
+recursive-exclude * *.pyc
+recursive-exclude * .git
